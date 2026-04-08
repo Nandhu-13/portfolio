@@ -1,0 +1,137 @@
+# Cloud-init script to install Nginx and host your portfolio
+  custom_data = base64encode(<<EOF
+#!/bin/bash
+sudo apt-get update -y
+sudo apt-get install -y nginx
+sudo systemctl enable nginx
+sudo systemctl start nginx
+
+sudo tee /var/www/html/index.html > /dev/null <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanda Kishore Parnati | Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        section {
+            padding: 20px;
+            margin: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        ul {
+            list-style-type: square;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #2c3e50;
+            color: white;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .profile-pic {
+         position: absolute;
+         top: 80px;
+         right: 10%;
+         width: 150px;
+         height: 150px;
+         border-radius: 50%;
+         border: 3px solid #38bdf8;
+         object-fit: cover;
+}
+    </style>
+</head>
+<body>
+
+<header>
+<img src="https://${azurerm_storage_account.store1.name}.blob.core.windows.net/${azurerm_storage_container.container1.name}/${azurerm_storage_blob.image1.name}"
+     class="profile-pic"
+     alt="Profile Photo">
+    <h1>Nanda Kishore Parnati</h1>
+    <p>Hyderabad, Telangana</p>
+    <p><a href="https://linkedin.com/in/parnati-nanda-1b0a99260" target="_blank">LinkedIn Profile</a></p>
+</header>
+
+<section>
+    <h2>Professional Summary</h2>
+    <p>
+        Motivated and detail-oriented Computer Science graduate with strong fundamentals in programming and networking.
+        Completed a Salesforce Developer virtual internship and earned CCNAv7 certification. Seeking an opportunity
+        to apply technical knowledge, learn, and contribute to organizational goals.
+    </p>
+</section>
+
+<section>
+    <h2>Education</h2>
+    <ul>
+        <li><strong>B.Tech in Computer Science</strong> - ACE Engineering College, Hyderabad (2025) - CGPA: 7.60</li>
+        <li><strong>Intermediate</strong> - Sri Veda Junior College (2021) - CGPA: 7.28</li>
+        <li><strong>SSC</strong> - Ananda Jyothi High School (2019) - CGPA: 9.0</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Technical Skills</h2>
+    <ul>
+        <li>Programming: Java, C, JavaScript</li>
+        <li>Web Technologies: HTML, CSS</li>
+        <li>Database: SQL</li>
+        <li>Tools: Excel, Power BI</li>
+        <li>Networking: Basic Networking, CCNAv7 Certified</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Certifications</h2>
+    <ul>
+        <li>Salesforce Developer Virtual Internship</li>
+        <li>CCNAv7: Introduction to Networks</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <h3>Library Management System</h3>
+    <ul>
+        <li>Developed a web-based system to manage books, user records, and issue/return processes.</li>
+        <li>Implemented user authentication and role-based access control for enhanced security.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Languages</h2>
+    <p>English, Hindi, Telugu</p>
+</section>
+
+<section>
+    <h2>Hobbies & Interests</h2>
+    <p>Playing Cricket, Exploring New Technologies</p>
+</section>
+
+<footer>
+    <p>© 2026 Nanda Kishore Parnati | Portfolio</p>
+</footer>
+
+</body>
+</html>
+HTML
+EOF
+  )
